@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sai Kiran Reddy | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- React root -->
+  <div id="root"></div>
+
+  <!-- React + ReactDOM + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useEffect } = React;
+
+    const skillBars = [
+      { name: "Java", level: "85%" },
+      { name: "React", level: "80%" },
+      { name: "MySQL", level: "75%" },
+      { name: "Data Structures & Algorithms", level: "70%" },
+    ];
+
+    const skillsList = [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "REST APIs",
+      "Git & GitHub",
+      "Problem Solving",
+    ];
+
+    const projects = [
+      {
+        title: "QuickFix – Home Service Booking",
+        tech: "HTML, CSS, JS, Java, MySQL",
+        desc: "A platform to book electricians, plumbers and other repair services with booking history and admin panel.",
+        img: "quickfix.jpg",
+        live: "#",
+        code: "#",
+      },
+      {
+        title: "Personal Portfolio Website",
+        tech: "HTML, CSS",
+        desc: "A clean, responsive portfolio built to showcase my projects, skills and experience to recruiters.",
+        img: "portfolio.png",
+        live: "#",
+        code: "#",
+      },
+      {
+        title: "WanderLust – Travel Planner",
+        tech: "React, API Integration",
+        desc: "A travel planning app to explore destinations, stays and itineraries using third-party APIs.",
+        img: "wanderlust.png",
+        live: "#",
+        code: "#",
+      },
+    ];
+
+    const App = () => {
+      useEffect(() => {
+        // nav active on click
+        const navLinks = document.querySelectorAll(".nav-link");
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+          });
+        });
+
+        // scroll reveal for sections
+        const sections = document.querySelectorAll(".section");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <>
+          {/* NAVBAR */}
+          <header className="navbar">
+            <div className="nav-left">
+              <span className="logo">Sai&nbsp;Kiran&nbsp;Reddy</span>
+            </div>
+            <nav className="nav-right">
+              <a href="#home" className="nav-link active">
+                Home
+              </a>
+              <a href="#about" className="nav-link">
+                About
+              </a>
+              <a href="#skills" className="nav-link">
+                Skills
+              </a>
+              <a href="#projects" className="nav-link">
+                Projects
+              </a>
+              <a href="#experience" className="nav-link">
+                Experience
+              </a>
+              <a href="#contact" className="nav-link">
+                Contact
+              </a>
+            </nav>
+          </header>
+
+          <main>
+            {/* HERO */}
+            <section id="home" className="section hero-section full-screen">
+              <video
+                className="hero-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+              >
+                {/* put your background video as background.mp4 in same folder */}
+                <source src="background.mp4" type="video/mp4" />
+              </video>
+
+              <div className="hero-overlay">
+                <div className="hero-content">
+                  <p className="hero-hi">Hi, I'm</p>
+                  <h1 className="hero-name">Sai Kiran Reddy</h1>
+                  <h2 className="hero-role">Full Stack Developer (Java &amp; React)</h2>
+
+                  <p className="hero-desc">
+                    I build responsive and scalable web applications using Java, React and MySQL.
+                    I love turning ideas into clean, modern and functional web experiences.
+                  </p>
+
+                  <div className="hero-buttons">
+                    <a href="#projects" className="btn primary-btn">
+                      View Projects
+                    </a>
+                    <a href="#contact" className="btn secondary-btn">
+                      Hire Me
+                    </a>
+                    <a
+                      href="SaiKiran_SDE_Resume.pdf"
+                      className="btn tertiary-btn"
+                      download
+                    >
+                      Download Resume
+                    </a>
+                  </div>
+
+                  <div className="hero-tags">
+                    <span>Java</span>
+                    <span>React</span>
+                    <span>MySQL</span>
+                    <span>DSA</span>
+                  </div>
+                </div>
+
+                <div className="hero-image">
+                  <div className="avatar-wrapper">
+                    {/* replace profile.jpg with your real photo file name */}
+                    <img
+                      src="profile.jpeg"
+                      alt="Sai Kiran Reddy"
+                      className="avatar-img"
+                    />
+                    <span className="availability-badge">
+                      Open to SDE / Full Stack roles
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ABOUT */}
+            <section id="about" className="section">
+              <div className="container">
+                <h2 className="section-title">About Me</h2>
+                <div className="section-line"></div>
+                <div className="about-content">
+                  <p>
+                    I'm a Computer Science student with a strong interest in full
+                    stack development. I enjoy converting ideas into functional and
+                    visually attractive web applications. I mainly work with Java,
+                    React and MySQL, and I regularly practice Data Structures and
+                    Algorithms to improve my problem-solving skills.
+                  </p>
+                  <p>
+                    I love building practical projects like service booking platforms,
+                    travel planners and portfolio websites. My goal is to join a
+                    dynamic engineering team where I can learn quickly, contribute
+                    to real products and grow as a software engineer.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* SKILLS */}
+            <section id="skills" className="section">
+              <div className="container">
+                <h2 className="section-title">Skills</h2>
+                <div className="section-line"></div>
+
+                <div className="skills-layout">
+                  <div className="skills-left">
+                    {skillBars.map((s) => (
+                      <div className="skill-bar" key={s.name}>
+                        <div className="skill-bar-label">
+                          <span>{s.name}</span>
+                          <span>{s.level}</span>
+                        </div>
+                        <div className="skill-bar-track">
+                          <div
+                            className="skill-bar-fill"
+                            style={{ "--fill": s.level }}
+                          ></div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="skills-right">
+                    <div className="skills-grid">
+                      {skillsList.map((skill) => (
+                        <div className="skill-pill" key={skill}>
+                          {skill}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* PROJECTS */}
+            <section id="projects" className="section">
+              <div className="container">
+                <h2 className="section-title">Projects</h2>
+                <div className="section-line"></div>
+
+                <div className="cards-grid">
+                  {projects.map((p) => (
+                    <article className="card project-card" key={p.title}>
+                      <div className="project-thumb">
+                        <img src={p.img} alt={p.title} />
+                        <div className="project-overlay">
+                          <span>{p.title}</span>
+                        </div>
+                      </div>
+                      <div className="project-content">
+                        <p className="card-tech">{p.tech}</p>
+                        <p className="card-desc">{p.desc}</p>
+                        <div className="project-links">
+                          <a href={p.live} target="_blank">
+                            Live Demo
+                          </a>
+                          <a href={p.code} target="_blank">
+                            Source Code
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* EXPERIENCE */}
+            <section id="experience" className="section">
+              <div className="container">
+                <h2 className="section-title">Experience &amp; Education</h2>
+                <div className="section-line"></div>
+
+                <div className="timeline">
+                  <div className="timeline-item">
+                    <div className="timeline-dot"></div>
+                    <div className="timeline-content">
+                      <h3>B.Tech CSE Student</h3>
+                      <p className="timeline-company">
+                        Your College Name · <span>2021 - 2025</span>
+                      </p>
+                      <ul>
+                        <li>
+                          Studying core CS subjects with focus on full stack
+                          development.
+                        </li>
+                        <li>
+                          Solved multiple DSA problems using Java on platforms like
+                          HackerRank / LeetCode.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="timeline-item">
+                    <div className="timeline-dot"></div>
+                    <div className="timeline-content">
+                      <h3>Full Stack Developer – Personal Projects</h3>
+                      <p className="timeline-company">
+                        Self Initiated · <span>Ongoing</span>
+                      </p>
+                      <ul>
+                        <li>Built multiple projects using Java, React and MySQL.</li>
+                        <li>
+                          Hands-on experience with REST APIs, authentication and
+                          deployment.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* CONTACT */}
+            <section id="contact" className="section">
+              <div className="container">
+                <h2 className="section-title">Contact</h2>
+                <div className="section-line"></div>
+
+                <div className="contact-wrapper">
+                  <p>
+                    Want to discuss an opportunity or project? Feel free to reach
+                    out.
+                  </p>
+
+                  <div className="contact-details">
+                    <p>
+                      <strong>Email:</strong> yourmail@example.com
+                    </p>
+                    <p>
+                      <strong>Location:</strong> Hyderabad, India
+                    </p>
+                    <p>
+                      <strong>GitHub:</strong>{" "}
+                      <a
+                        href="https://github.com/your-github"
+                        target="_blank"
+                      >
+                        github.com/your-github
+                      </a>
+                    </p>
+                    <p>
+                      <strong>LinkedIn:</strong>{" "}
+                      <a
+                        href="http://linkedin.com/in/sai-kiran-reddy-chirra-a576942a1"
+                        target="_blank"
+                      >
+                        linkedin.com/in/your-linkedin
+                      </a>
+                    </p>
+                  </div>
+
+                  <form
+                    className="contact-form"
+                    onSubmit={(e) => e.preventDefault()}
+                  >
+                    <div className="form-row">
+                      <input type="text" placeholder="Your Name" required />
+                      <input type="email" placeholder="Your Email" required />
+                    </div>
+                    <textarea rows="4" placeholder="Your Message" required />
+                    <button type="submit" className="btn primary-btn full-width">
+                      Send Message (Demo)
+                    </button>
+                  </form>
+
+                  <div className="social-row">
+                    <a
+                      href="https://github.com/your-github"
+                      target="_blank"
+                    >
+                      GitHub
+                    </a>
+                    <a
+                      href="https://linkedin.com/in/your-linkedin"
+                      target="_blank"
+                    >
+                      LinkedIn
+                    </a>
+                    <a href="mailto:yourmail@example.com" target="_blank">
+                      Email
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          {/* FOOTER */}
+          <footer className="footer">
+            <p>© {new Date().getFullYear()} Sai Kiran Reddy. All rights reserved.</p>
+          </footer>
+        </>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
